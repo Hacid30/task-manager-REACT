@@ -7,3 +7,8 @@ export interface Task {
     isDeleting?: boolean;
 }
 
+export type AISubtaskDraft = Pick<Task, 'text' | 'priority'>;
+
+export interface AIBreakdownResponse {
+    subtasks: AISubtaskDraft[];
+}

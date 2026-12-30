@@ -18,13 +18,13 @@ export function useTasks() {
         if(text.trim() === '') return;
         
         const newTask: Task = {
-        id : Date.now(),
+        id : Date.now() + Math.random(),
         text : text,
         priority: priority,
         date : Date.now(),
         completed: false
         };
-        setTasks([...tasks, newTask]);
+        setTasks(prevTask => [...prevTask, newTask]);
     };
 
     const deleteTask = (id: number) => {

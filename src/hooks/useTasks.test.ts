@@ -19,7 +19,7 @@ describe('Pruebas unitarias para useTasks', () => {
 
         // Usamos act() para envolver cualquier acción que actualice el estado
         act(() => {
-            result.current.addTask('Aprender Testing con Vitest', 'alta');
+            result.current.addTask('Aprender Testing con Vitest', 'high');
         });
 
         expect(result.current.tasks.length).toBe(1);
@@ -32,7 +32,7 @@ describe('Pruebas unitarias para useTasks', () => {
         const { result } = renderHook(() => useTasks());
 
         act(() => {
-            result.current.addTask('Tarea Interactiva', 'media');
+            result.current.addTask('Tarea Interactiva', 'medium');
         });
 
         const taskId = result.current.tasks[0].id;

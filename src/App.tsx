@@ -30,6 +30,11 @@ function App() {
   const formRef = useRef <HTMLDivElement | null > (null);
   
   // ==== Handlers and Logic ====
+  const handleOpenAIModal = () => {
+    setModalType('ai');
+    setIsModalOpen(true);
+  }
+  
   const handleAddTask = (text: string, priority: Task['priority']) => {
     addTask(text, priority);
     setIsModalOpen(true);
@@ -124,7 +129,10 @@ function App() {
         isDarkMode={isDarkMode}
       />
       <div ref={formRef}>
-      <TaskForm onAddTask={handleAddTask} />
+      <TaskForm 
+        onAddTask={handleAddTask}
+        onModalAI={handleOpenAIModal}
+      />
       </div>
 
       <Browse
@@ -157,6 +165,7 @@ function App() {
           <div className="modal-content">
           <TaskModal
             onUpdateTask={updateTask}
+            onAddTask={addTask}
             task={taskToEdit}
             onClose={() => {setIsModalOpen(false);
               setModalType('');

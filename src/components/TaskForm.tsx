@@ -3,9 +3,10 @@ import React, { useState } from "react";
 
 interface TaskFormProps {
     onAddTask: (inputValue: string, priority: Task['priority']) => void;
+    onModalAI: () => void;
 }
 
-function TaskForm({ onAddTask }: TaskFormProps) {
+function TaskForm({ onAddTask, onModalAI }: TaskFormProps) {
     const [ inputValue, setInputValue ] = useState('');
     const [ priority, setPriority ] = useState < Task['priority']>('medium');
     const [ hasError, setHasError] = useState(false);
@@ -48,6 +49,8 @@ function TaskForm({ onAddTask }: TaskFormProps) {
         </select>
 
         <button type="submit" className="approved">Agregar</button>
+        <button type="button" onClick={onModalAI} >Asistente IA</button>
+
     </form>
     )
 }
